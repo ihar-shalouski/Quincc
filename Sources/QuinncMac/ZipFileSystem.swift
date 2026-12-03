@@ -1,7 +1,7 @@
 import CZipArchive
 import Darwin
 import Foundation
-import XFilesCore
+import QuinncCore
 
 /// Routes virtual paths below a physical ZIP file. A ZIP at its own path remains
 /// a normal file for copy, rename, move and Trash.
@@ -410,7 +410,7 @@ public struct ZipFileSystem: FileSystem {
 
     private func makeWorkspace() throws -> URL {
         let workspace = FileManager.default.temporaryDirectory.appendingPathComponent(
-            "XFiles-ZIP-" + UUID().uuidString, isDirectory: true
+            "Quinnc-ZIP-" + UUID().uuidString, isDirectory: true
         )
         try FileManager.default.createDirectory(
             at: workspace, withIntermediateDirectories: false, attributes: [.posixPermissions: 0o700]

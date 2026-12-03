@@ -1,10 +1,10 @@
 import AppKit
-import XFilesCore
+import QuinncCore
 
 @MainActor
 final class PreviewWindow: NSWindowController, NSWindowDelegate {
     private let fileSystem: any FileSystem
-    private let worker = DispatchQueue(label: "xfiles.preview", qos: .userInitiated)
+    private let worker = DispatchQueue(label: "quinnc.preview", qos: .userInitiated)
     private let root = NSView()
     private let scroll = NSTextView.scrollableTextView()
     private let status = NSTextField(labelWithString: "")

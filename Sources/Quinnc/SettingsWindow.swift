@@ -1,5 +1,5 @@
 import AppKit
-import XFilesCore
+import QuinncCore
 
 @MainActor
 final class SettingsWindow: NSWindowController {

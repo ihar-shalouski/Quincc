@@ -1,7 +1,7 @@
 import CZipArchive
 import Darwin
 import Foundation
-import XFilesCore
+import QuinncCore
 
 enum ZipProblem: LocalizedError {
     case unreadable, unsafePath, unsupportedItem, encrypted, missingItem, notDirectory, writeFailed, recovery(URL), destinationExists

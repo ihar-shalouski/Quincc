@@ -1,5 +1,5 @@
 import AppKit
-import XFilesCore
+import QuinncCore
 
 @MainActor
 final class SearchWindow: NSWindowController, NSWindowDelegate, NSTableViewDataSource, NSTableViewDelegate {

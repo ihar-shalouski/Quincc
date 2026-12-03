@@ -1,7 +1,7 @@
 import Foundation
 import XCTest
-import XFilesCore
-import XFilesMac
+import QuinncCore
+import QuinncMac
 
 final class FileOperationsTests: XCTestCase {
     private let adapter = MacFileSystem()
@@ -326,7 +326,7 @@ final class FileOperationsTests: XCTestCase {
 
     func testNewFolderRejectsConflictsAndUndoProtectsContents() async throws {
         let operations = FileOperations(fileSystem: adapter)
-        let name = "XFiles-test-" + UUID().uuidString
+        let name = "Quinnc-test-" + UUID().uuidString
         let folder = source.appendingPathComponent(name, isDirectory: true)
         let request = OperationRequest.action(.createDirectory(in: source, name: name))
         let created = await operations.perform(request, cancellation: Cancellation())
@@ -402,7 +402,7 @@ final class FileOperationsTests: XCTestCase {
     }
 
     func testTrashAndUndo() async throws {
-        let original = try file("XFiles-test-" + UUID().uuidString)
+        let original = try file("Quinnc-test-" + UUID().uuidString)
         let operations = FileOperations(fileSystem: adapter)
         let trashed = await operations.perform(.action(.trash([original])), cancellation: Cancellation())
         XCTAssertEqual(trashed.completed, 1, String(describing: trashed.issues))

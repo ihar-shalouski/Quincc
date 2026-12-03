@@ -1,6 +1,6 @@
 import AppKit
-import XFilesCore
-import XFilesMac
+import QuinncCore
+import QuinncMac
 
 @MainActor
 final class Commander: NSObject, NSApplicationDelegate, NSMenuItemValidation {

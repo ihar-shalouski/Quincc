@@ -1,5 +1,5 @@
 import AppKit
-import XFilesCore
+import QuinncCore
 
 @MainActor
 enum FileDialogs {

@@ -1,7 +1,7 @@
 import Darwin
 import Foundation
 import UniformTypeIdentifiers
-import XFilesCore
+import QuinncCore
 
 public struct MacFileSystem: FileSystem {
     private static let keys: Set<URLResourceKey> = [
@@ -283,7 +283,7 @@ public struct MacFileSystem: FileSystem {
         let lookupError = errno
         if lookupError != ENOENT { throw posix(lookupError, at: destination) }
 
-        let staging = parent.appendingPathComponent(".xfiles-" + UUID().uuidString, isDirectory: true)
+        let staging = parent.appendingPathComponent(".quinnc-" + UUID().uuidString, isDirectory: true)
         do {
             try FileManager.default.createDirectory(
                 at: staging, withIntermediateDirectories: false, attributes: [.posixPermissions: 0o700]
@@ -305,7 +305,7 @@ public struct MacFileSystem: FileSystem {
             do {
                 try FileManager.default.removeItem(at: staging)
             } catch {
-                throw NSError(domain: "XFiles", code: 1, userInfo: [
+                throw NSError(domain: "Quinnc", code: 1, userInfo: [
                     NSLocalizedDescriptionKey: Localization.text("file.stagingLeft", original.localizedDescription, staging.path),
                     NSUnderlyingErrorKey: error
                 ])

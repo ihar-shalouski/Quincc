@@ -4,7 +4,7 @@ public enum Localization {
     private static let bundle: Bundle = {
         // SwiftPM locates resources next to development builds. The app bundle
         // installs the same resource bundle in Contents/Resources.
-        if let url = Bundle.main.url(forResource: "Quinnc_XFilesCore", withExtension: "bundle"),
+        if let url = Bundle.main.url(forResource: "Quinnc_QuinncCore", withExtension: "bundle"),
            let packaged = Bundle(url: url) {
             return packaged
         }

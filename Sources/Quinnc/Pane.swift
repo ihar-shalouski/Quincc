@@ -1,5 +1,5 @@
 import AppKit
-import XFilesCore
+import QuinncCore
 
 @MainActor
 final class FilePane: NSView, NSTableViewDataSource, NSTableViewDelegate, NSSearchFieldDelegate {
@@ -27,7 +27,7 @@ final class FilePane: NSView, NSTableViewDataSource, NSTableViewDelegate, NSSear
 
     private let fileSystem: any FileSystem
     private let folderSizes: FolderSizeCache
-    private let worker = DispatchQueue(label: "xfiles.directory", qos: .userInitiated)
+    private let worker = DispatchQueue(label: "quinnc.directory", qos: .userInitiated)
     private let table = FileTableView()
     private let address = NSTextField()
     private let search = NSSearchField()

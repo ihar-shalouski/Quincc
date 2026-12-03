@@ -1,7 +1,7 @@
 import CZipArchive
 import Darwin
 import Foundation
-import XFilesCore
+import QuinncCore
 
 final class ZipWriter {
     private let writer: OpaquePointer

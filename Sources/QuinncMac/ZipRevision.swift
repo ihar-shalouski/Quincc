@@ -1,6 +1,6 @@
 import Darwin
 import Foundation
-import XFilesCore
+import QuinncCore
 
 /// Retains the exact displaced archive inode so consecutive undos can restore
 /// each predecessor without re-encoding any entries.

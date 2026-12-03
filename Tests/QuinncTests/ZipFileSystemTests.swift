@@ -1,7 +1,7 @@
 import Foundation
 import XCTest
-import XFilesCore
-@testable import XFilesMac
+import QuinncCore
+@testable import QuinncMac
 
 final class ZipFileSystemTests: XCTestCase {
     private let adapter = ZipFileSystem()
@@ -130,7 +130,7 @@ final class ZipFileSystemTests: XCTestCase {
 
     func testTrashZipMemberThenRestoreArchive() async throws {
         let operations = FileOperations(fileSystem: adapter)
-        let name = "XFiles-test-" + UUID().uuidString
+        let name = "Quinnc-test-" + UUID().uuidString
         let input = original.appendingPathComponent(".hidden")
         let member = zip.appendingPathComponent(name)
         let added = await operations.perform(.action(.copyItem(input, to: member)), cancellation: Cancellation())
@@ -162,7 +162,7 @@ final class ZipFileSystemTests: XCTestCase {
         XCTAssertFalse(FileManager.default.fileExists(atPath: diskFile.path))
         XCTAssertTrue(try contents(zip).contains(inside.lastPathComponent))
 
-        let name = "XFiles-test-" + UUID().uuidString
+        let name = "Quinnc-test-" + UUID().uuidString
         let output = root.appendingPathComponent(name)
         let trash = try FileManager.default.url(for: .trashDirectory, in: .userDomainMask, appropriateFor: nil, create: true)
         defer { try? FileManager.default.removeItem(at: trash.appendingPathComponent(name)) }

@@ -1,7 +1,7 @@
 import Foundation
 import XCTest
-import XFilesCore
-import XFilesMac
+import QuinncCore
+import QuinncMac
 
 final class FileNameMaskTests: XCTestCase {
     func testPlainSearchIsCaseInsensitiveAndTreatsDotsLiterally() {

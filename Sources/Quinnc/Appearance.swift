@@ -1,5 +1,5 @@
 import AppKit
-import XFilesCore
+import QuinncCore
 
 enum ColorScheme: String, CaseIterable {
     case system, light, dark, highContrast

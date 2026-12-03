@@ -98,7 +98,7 @@ public final class FileOperations: Sendable {
     }
 
     private let fileSystem: any FileSystem
-    private let queue = DispatchQueue(label: "xfiles.mutations", qos: .userInitiated)
+    private let queue = DispatchQueue(label: "quinnc.mutations", qos: .userInitiated)
     // Accessed only on queue.
     private let history = History()
 

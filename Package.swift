@@ -6,14 +6,14 @@ let package = Package(
     defaultLocalization: "en",
     platforms: [.macOS(.v13)],
     products: [
-        .library(name: "XFilesCore", targets: ["XFilesCore"]),
-        .executable(name: "Quinnc", targets: ["XFiles"])
+        .library(name: "QuinncCore", targets: ["QuinncCore"]),
+        .executable(name: "Quinnc", targets: ["Quinnc"])
     ],
     targets: [
-        .target(name: "XFilesCore", resources: [.process("Resources")]),
+        .target(name: "QuinncCore", resources: [.process("Resources")]),
         .systemLibrary(name: "CZipArchive"),
-        .target(name: "XFilesMac", dependencies: ["XFilesCore", "CZipArchive"]),
-        .executableTarget(name: "XFiles", dependencies: ["XFilesCore", "XFilesMac"]),
-        .testTarget(name: "XFilesTests", dependencies: ["XFilesCore", "XFilesMac"])
+        .target(name: "QuinncMac", dependencies: ["QuinncCore", "CZipArchive"]),
+        .executableTarget(name: "Quinnc", dependencies: ["QuinncCore", "QuinncMac"]),
+        .testTarget(name: "QuinncTests", dependencies: ["QuinncCore", "QuinncMac"])
     ]
 )

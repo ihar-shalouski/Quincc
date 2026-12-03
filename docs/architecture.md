@@ -3,8 +3,8 @@
 ## Module boundaries
 
 ```text
-Quinnc (AppKit) ──► XFilesCore (commands, history, filesystem contract)
-       └──────────► XFilesMac ──► XFilesCore
+Quinnc (AppKit) ──► QuinncCore (commands, history, filesystem contract)
+       └──────────► QuinncMac ──► QuinncCore
                          └──────► CZipArchive
 ```
 
@@ -31,7 +31,7 @@ On a Copy or Move collision, the serialized worker pauses for the AppKit sheet. 
 
 Copies preserve metadata and use cloning where the filesystem supports it. Symbolic links remain links. Directory copies are recursive, and hard-linked entries within the tree can become independent copies. The adapter rejects a destination inside the source directory, including when a symbolic link resolves there. [Apple copyfile manual](https://github.com/apple-oss-distributions/copyfile/blob/main/copyfile.3)
 
-Cancellation is cooperative. The command bar delays enabling Stop by 200 ms while the Escape shortcut remains available immediately. Quinnc checks for it between batch items, in the data transfer callback, and before publication. An in-flight system call may finish later. The UI and the other pane stay responsive while the OS waits for a network volume, permission, or a driver. On the affected pane, the next request starts when the blocked call returns. Normal cancellation or failure cleans up the incomplete copy. A crash or a cleanup failure can leave a hidden `.xfiles-*` directory at the destination.
+Cancellation is cooperative. The command bar delays enabling Stop by 200 ms while the Escape shortcut remains available immediately. Quinnc checks for it between batch items, in the data transfer callback, and before publication. An in-flight system call may finish later. The UI and the other pane stay responsive while the OS waits for a network volume, permission, or a driver. On the affected pane, the next request starts when the blocked call returns. Normal cancellation or failure cleans up the incomplete copy. A crash or a cleanup failure can leave a hidden `.quinnc-*` directory at the destination.
 
 Undo history lives in memory until the app closes. Undo runs steps in reverse order. Retrying after an error resumes at the unfinished step. Identity checks use the volume, inode, and creation time to detect an item replaced at the same path. Permissions, a disconnected volume, an occupied original path, or an emptied Trash can prevent undo. The operation reports an error when the system Trash is inaccessible. macOS controls permission prompts. Refresh a pane to see external changes.
 
@@ -81,7 +81,7 @@ During inline rename the row's normal name label is hidden until editing finishe
 
 ## Localization
 
-`Package.swift` sets English as the default language. Quinnc's menus, status text, hints, and errors live in `Sources/XFilesCore/Resources/en.lproj/Localizable.strings`. `Localization.text` looks up keys in the resource bundle, and `Localization.locale` controls the date and size formats in the panes. `scripts/build.sh` copies the resource bundle into the app package.
+`Package.swift` sets English as the default language. Quinnc's menus, status text, hints, and errors live in `Sources/QuinncCore/Resources/en.lproj/Localizable.strings`. `Localization.text` looks up keys in the resource bundle, and `Localization.locale` controls the date and size formats in the panes. `scripts/build.sh` assembles and signs a fresh app package with the SwiftPM resource bundle, then replaces the previous local build.
 
 To add a translation, create a sibling `<language-code>.lproj` directory with a `Localizable.strings` file that uses the same keys. Keep the argument types in format strings. Positional arguments let translators reorder words and values. Permission prompts and other UI drawn by macOS use the system language.
 
