@@ -1,0 +1,19 @@
+# SwiftPM and local app builds
+/.build/
+/dist/
+/.swiftpm/
+/DerivedData/
+xcuserdata/
+*.xcuserstate
+
+# Local tooling, settings, and credentials
+/.agents/
+/.codex/
+/.aws/
+/.idea/
+/.vscode/
+/.env
+/.env.*
+
+# macOS metadata
+.DS_Store

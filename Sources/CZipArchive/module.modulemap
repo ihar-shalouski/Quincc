@@ -1,0 +1,5 @@
+module CZipArchive [system] {
+    header "ziparchive.h"
+    link "archive"
+    export *
+}

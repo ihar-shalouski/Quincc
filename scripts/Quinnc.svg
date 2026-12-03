@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="tile" x1="0" x2="1" y1="0" y2="1">
+      <stop stop-color="#303e73"/>
+      <stop offset="1" stop-color="#141b35"/>
+    </linearGradient>
+    <radialGradient id="light" cx=".25" cy=".1" r=".95">
+      <stop stop-color="#829afb" stop-opacity=".27"/>
+      <stop offset="1" stop-color="#829afb" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="eyes" x1="0" x2="0" y1="0" y2="1">
+      <stop stop-color="#b1c5ff"/>
+      <stop offset="1" stop-color="#869df2"/>
+    </linearGradient>
+  </defs>
+  <rect x="99" y="108" width="826" height="826" rx="185" fill="#0d142b" opacity=".22"/>
+  <rect x="99" y="94" width="826" height="826" rx="185" fill="url(#tile)"/>
+  <rect x="99" y="94" width="826" height="826" rx="185" fill="url(#light)"/>
+  <rect x="102" y="97" width="820" height="820" rx="182" fill="none" stroke="#b7c9ff" stroke-opacity=".3" stroke-width="6"/>
+  <rect x="260" y="255" width="504" height="504" rx="122" fill="#1d2647" stroke="#edf4ff" stroke-width="55"/>
+  <rect x="337" y="340" width="152" height="333" rx="35" fill="url(#eyes)"/>
+  <rect x="535" y="340" width="152" height="333" rx="35" fill="url(#eyes)"/>
+  <ellipse cx="413" cy="426" rx="23" ry="30" fill="#243662"/>
+  <path d="M575 433 Q611 395 647 433" fill="none" stroke="#243662" stroke-width="21" stroke-linecap="round"/>
+  <path d="M644 637 785 778" fill="none" stroke="#edf4ff" stroke-width="62" stroke-linecap="round"/>
+</svg>
