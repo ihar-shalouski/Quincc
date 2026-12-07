@@ -9,6 +9,7 @@ public struct FileEntry: Sendable {
     public let kind: FileKind
     public let isHidden: Bool
     public let opensInPanel: Bool
+    public let isVirtual: Bool
     public let size: Int64?
     public let modified: Date?
 
@@ -16,12 +17,14 @@ public struct FileEntry: Sendable {
     public var isBrowsableDirectory: Bool { opensInPanel && kind != .archive }
 
     public init(
-        url: URL, kind: FileKind, isHidden: Bool, size: Int64?, modified: Date?, opensInPanel: Bool = false
+        url: URL, kind: FileKind, isHidden: Bool, size: Int64?, modified: Date?,
+        opensInPanel: Bool = false, isVirtual: Bool = false
     ) {
         self.url = url
         self.kind = kind
         self.isHidden = isHidden
         self.opensInPanel = opensInPanel || kind == .folder
+        self.isVirtual = isVirtual
         self.size = size
         self.modified = modified
     }

@@ -44,16 +44,34 @@ final class ZipFileSystemTests: XCTestCase {
         let files = try adapter.list(root, cancellation: cancel)
         let archive = try XCTUnwrap(files.first { $0.name == zip.lastPathComponent })
         XCTAssertTrue(archive.opensInPanel)
+        XCTAssertFalse(archive.isVirtual)
         XCTAssertEqual(archive.kind, .archive)
 
         let members = try adapter.list(zip, cancellation: cancel)
         XCTAssertEqual(Set(members.map(\.name)), ["nested", ".hidden"])
+        XCTAssertTrue(members.allSatisfy(\.isVirtual))
         XCTAssertTrue(try XCTUnwrap(members.first { $0.name == ".hidden" }).isHidden)
         let folder = try XCTUnwrap(members.first { $0.name == "nested" })
         XCTAssertTrue(folder.opensInPanel)
         let entries = try adapter.list(folder.url, cancellation: cancel)
         XCTAssertEqual(entries.map(\.name), ["report.txt"])
         XCTAssertEqual(entries.first?.size, 6)
+    }
+
+    func testExportCopyDeliversArchiveEntryWithoutReplacingReceiverFile() throws {
+        let source = zip.appendingPathComponent("nested/report.txt")
+        let target = root.appendingPathComponent("report.txt")
+        let archiveBefore = try Data(contentsOf: zip)
+
+        try FileOperations.exportCopy(source, to: target, using: adapter)
+        let exported = try Data(contentsOf: target)
+        XCTAssertEqual(exported, try adapter.readPreview(source, cancellation: Cancellation()))
+        let receiverData = Data("receiver data".utf8)
+        try receiverData.write(to: target)
+
+        XCTAssertThrowsError(try FileOperations.exportCopy(source, to: target, using: adapter))
+        XCTAssertEqual(try Data(contentsOf: target), receiverData)
+        XCTAssertEqual(try Data(contentsOf: zip), archiveBefore)
     }
 
     func testCopyExtractsFolderAndCanRenameResultWithoutChangingArchive() throws {

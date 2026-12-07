@@ -21,6 +21,8 @@ Each pane reopens its last successfully loaded folder. On first launch, or when 
 
 A single click moves the pane cursor. After a short pause, click the same name again to rename it in place. Space explicitly selects items. Rename, Copy, Move, and Move to Trash act on the selection when one exists. With an empty selection, they use the item under the cursor. Double-click opens the item under the pointer. Enter and → open the item under the cursor. Packages such as `Sample.xcodeproj` and `Sample.app` open as folders in the pane. Shift+Enter opens a package in its associated system app.
 
+Drag a file or folder from either pane to another app. To drag a selection together, start on a row marked with Space. Otherwise the drag carries the row you grabbed. The receiving app decides whether it can open or copy the dropped items. ZIP entries can be dragged to apps that accept macOS file promises, such as Finder.
+
 The `..` row at the top goes to the parent folder with Enter, →, or a double-click. It is shown by default and receives the cursor when you enter a folder. Going up returns the cursor to the folder you left. You can hide the row in **Settings → Navigation**.
 
 Click a column header to sort. Name sorting starts with regular folders, followed by dot-prefixed folders, regular files, and dot-prefixed files. Changing the direction reverses the order within each group. Hidden items are visible in gray by default.

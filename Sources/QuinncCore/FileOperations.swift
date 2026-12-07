@@ -108,6 +108,12 @@ public final class FileOperations: Sendable {
 
     public init(fileSystem: any FileSystem) { self.fileSystem = fileSystem }
 
+    /// Delivers a copy to a destination provided by an external receiving application.
+    /// Call from a background queue. The receiver owns the resulting file and its history.
+    public static func exportCopy(_ source: URL, to destination: URL, using fileSystem: any FileSystem) throws {
+        _ = try fileSystem.copy(source, to: destination, cancellation: Cancellation())
+    }
+
     public func perform(
         _ request: OperationRequest,
         cancellation: Cancellation,

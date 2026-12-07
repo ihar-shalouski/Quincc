@@ -19,6 +19,7 @@ Write project documentation, code comments, and user-facing copy in English. Use
 - `Sources/Quinnc/FileDialogs.swift` provides transfer conflicts, editable Copy and Move destinations, Trash confirmation, and the New Folder dialog.
 - `Sources/Quinnc/SearchWindow.swift` handles background recursive search, incremental results, and reveal. `Sources/QuinncCore/FileNameMask.swift` defines mask matching.
 - `Sources/Quinnc/Pane.swift` handles navigation, background listing, sorting, table cells, and inline renaming.
+- `Sources/Quinnc/FileDragPromise.swift` supplies file URLs and promises for drag-out to other macOS apps.
 - `Tests/QuinncTests` covers the core and the real filesystem. Each filesystem test uses its own temporary directory.
 - `scripts/build.sh` and `scripts/Info.plist` package the local `dist/Quinnc.app` build.
 

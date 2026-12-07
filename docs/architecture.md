@@ -79,6 +79,8 @@ A slow second click on a name starts the inline editor for that row. A double-cl
 
 During inline rename the row's normal name label is hidden until editing finishes. The selection covers the file stem or the entire folder name. Undo and Redo use the focused field editor's AppKit undo manager, including in sheets and the search window. The file-operation undo command is available from the main pane outside text editing.
 
+The pane waits for mouse-up before handling an ordinary click. Movement past the drag threshold starts an AppKit drag session with the grabbed row or its explicit selection. The source allows external copy operations and supplies file URLs for ordinary disk entries. ZIP entries use file promises and are copied on a background queue to a coordinated destination chosen by the receiving app. The receiver owns delivered copies and their history.
+
 ## Localization
 
 `Package.swift` sets English as the default language. Quinnc's menus, status text, hints, and errors live in `Sources/QuinncCore/Resources/en.lproj/Localizable.strings`. `Localization.text` looks up keys in the resource bundle, and `Localization.locale` controls the date and size formats in the panes. `scripts/build.sh` assembles and signs a fresh app package with the SwiftPM resource bundle, then replaces the previous local build.

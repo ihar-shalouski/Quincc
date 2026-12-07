@@ -176,10 +176,13 @@ final class FilePane: NSView, NSTableViewDataSource, NSTableViewDelegate, NSSear
         table.columnAutoresizingStyle = .uniformColumnAutoresizingStyle
         table.dataSource = self
         table.delegate = self
+        table.setDraggingSourceOperationMask(.copy, forLocal: false)
+        table.setDraggingSourceOperationMask([], forLocal: true)
         table.onClick = { [weak self] event, wasFocused in
             self?.clickRow(event, wasFocused: wasFocused)
         }
         table.onContextMenu = { [weak self] event in self?.contextMenu(for: event) }
+        table.onDrag = { [weak self] start, event in self?.beginDrag(from: start, with: event) }
 
         let scroll = NSScrollView()
         scroll.documentView = table
@@ -383,6 +386,7 @@ final class FilePane: NSView, NSTableViewDataSource, NSTableViewDelegate, NSSear
 
     private func applyRows(_ items: [FileEntry], in target: URL, showsParent: Bool) {
         cancelRename()
+        table.cancelPendingClick()
         lastNameClick = nil
         let changedDirectory = target != directory
         let oldSelection = changedDirectory ? [] : Set(selected)
@@ -496,6 +500,30 @@ final class FilePane: NSView, NSTableViewDataSource, NSTableViewDelegate, NSSear
 
     private var allowsContextMenu: Bool {
         search.isHidden && table.numberOfSelectedRows == 0 && editing == nil && !isLoading && canRunFileCommands?() == true
+    }
+
+    private func beginDrag(from start: NSEvent, with event: NSEvent) {
+        lastNameClick = nil
+        let row = table.row(at: table.convert(start.locationInWindow, from: nil))
+        guard editing == nil, !isLoading, canRunFileCommands?() == true,
+              isAvailable(row), let entry = entry(at: row) else { return }
+
+        let targets = table.selectedRowIndexes.contains(row)
+            ? table.selectedRowIndexes.compactMap { isAvailable($0) ? self.entry(at: $0) : nil }
+            : [entry]
+        activate()
+        setCursor(row)
+        let side = size.points(28)
+        let point = table.convert(event.locationInWindow, from: nil)
+        let frame = NSRect(x: point.x - side / 2, y: point.y - side / 2, width: side, height: side)
+        let items = targets.map { target in
+            let item = NSDraggingItem(pasteboardWriter: FileDragPromise.writer(for: target, using: fileSystem))
+            let image = NSImage(systemSymbolName: target.kind.symbol, accessibilityDescription: nil)
+            item.setDraggingFrame(frame, contents: image)
+            return item
+        }
+        let session = table.beginDraggingSession(with: items, event: event, source: table)
+        session.draggingFormation = .stack
     }
 
     private func contextMenu(for event: NSEvent) -> NSMenu? {
@@ -937,8 +965,11 @@ private final class FileHeaderCell: NSTableHeaderCell {
 }
 
 private final class FileTableView: NSTableView {
+    private static let dragThreshold: CGFloat = 4
     var onClick: ((NSEvent, Bool) -> Void)?
     var onContextMenu: ((NSEvent) -> NSMenu?)?
+    var onDrag: ((NSEvent, NSEvent) -> Void)?
+    private var pendingClick: (event: NSEvent, wasFocused: Bool)?
 
     override func menu(for event: NSEvent) -> NSMenu? {
         onContextMenu?(event)
@@ -949,14 +980,32 @@ private final class FileTableView: NSTableView {
     }
 
     override func mouseDown(with event: NSEvent) {
+        pendingClick = nil
         if event.modifierFlags.contains(.control) {
             rightMouseDown(with: event)
             return
         }
         let wasFocused = window?.firstResponder === self
         window?.makeFirstResponder(self)
-        onClick?(event, wasFocused)
+        pendingClick = (event, wasFocused)
     }
+
+    override func mouseDragged(with event: NSEvent) {
+        guard let click = pendingClick else { return }
+        let dx = event.locationInWindow.x - click.event.locationInWindow.x
+        let dy = event.locationInWindow.y - click.event.locationInWindow.y
+        guard dx * dx + dy * dy >= Self.dragThreshold * Self.dragThreshold else { return }
+        pendingClick = nil
+        onDrag?(click.event, event)
+    }
+
+    override func mouseUp(with event: NSEvent) {
+        guard let click = pendingClick else { return }
+        pendingClick = nil
+        onClick?(click.event, click.wasFocused)
+    }
+
+    func cancelPendingClick() { pendingClick = nil }
 }
 
 private final class CursorRowView: NSTableRowView {

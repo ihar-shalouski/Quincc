@@ -49,7 +49,8 @@ public struct ZipFileSystem: FileSystem {
             case .file: kind = MacFileSystem.classifyExtension(url.pathExtension.lowercased())
             case .unsupported: kind = .other
             }
-            return FileEntry(url: url, kind: kind, isHidden: name.hasPrefix("."), size: entry.size, modified: entry.modified)
+            return FileEntry(url: url, kind: kind, isHidden: name.hasPrefix("."), size: entry.size,
+                             modified: entry.modified, isVirtual: true)
         }
     }
 
